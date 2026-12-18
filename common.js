@@ -1,18 +1,20 @@
 'use strict';
 
-$(document).ready(function () {
-  $('.drawer').drawer();
-});
 $(function () {
+  const $toggle = $('.Toggle');
+  const $menu = $('.NavMenu');
 
-    $('.Toggle').click(function () {
-        $(this).toggleClass('active');
-        /*ナビをアニメーションで上に隠す*/
-        if ($(this).hasClass('active')) {
-            $('.NavMenu').slideToggle().addClass('active'); //クラスを付与
-        } else {
-            $('.NavMenu').slideToggle().removeClass('active'); //クラスを外す
-        }
+  function setMenu(open) {
+    $toggle.toggleClass('active', open).attr('aria-expanded', String(open));
+    $menu.stop(true, true)[open ? 'slideDown' : 'slideUp']();
+  }
 
-    });
+  $toggle.on('click', function () {
+    setMenu(!$toggle.hasClass('active'));
+  });
+
+  // スマホではリンクを押したらメニューを閉じる
+  $menu.on('click', 'a', function () {
+    if ($toggle.is(':visible')) setMenu(false);
+  });
 });

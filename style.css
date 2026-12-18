@@ -1,4 +1,4 @@
-@charset "urf-8";
+@charset "utf-8";
 
 /* 共通 */
 * {
@@ -398,4 +398,23 @@ hr{
 	figure {
 		margin: auto;
 	}
+}
+/* 見出し・スマホ表示の調整 */
+.title { margin: 0; font-weight: 400; }
+h3 { text-align: center; }
+.midashi { scroll-margin-top: 20px; }
+table { max-width: calc(100% - 32px); }
+hr { max-width: 90%; }
+.skill-list ul { flex-wrap: wrap; margin: 0; }
+@media (max-width: 980px) {
+	.Toggle { border: 0; padding: 0; background: rgba(255,255,255,.8); }
+	.works_flex { grid-template-columns: repeat(2, 1fr); gap: 24px; margin: 0 24px; }
+}
+@media (max-width: 600px) {
+	.works_flex { grid-template-columns: 1fr; }
+	.title { top: 8vw; font-size: 10vw; }
+	td { width: 90px; }
+	i { font-size: 3em; }
+	td img { width: 56px; }
+	.side { margin: 16px 24px; }
 }
